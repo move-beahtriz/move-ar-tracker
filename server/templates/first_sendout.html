@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><style>
+  body { font-family: Arial, sans-serif; color: #333; max-width: 600px; margin: 0 auto; padding: 20px; }
+  .header { background: #1e40af; color: white; padding: 24px; border-radius: 8px 8px 0 0; }
+  .body { background: #f9fafb; padding: 24px; border: 1px solid #e5e7eb; }
+  .footer { padding: 16px; font-size: 12px; color: #6b7280; text-align: center; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+  td { padding: 10px; border-bottom: 1px solid #e5e7eb; }
+  td:first-child { font-weight: bold; color: #374151; width: 40%; }
+  .amount { font-size: 24px; font-weight: bold; color: #1e40af; }
+</style></head>
+<body>
+  <div class="header">
+    <h2 style="margin:0">Invoice — {{invoice_ref}}</h2>
+    <p style="margin:8px 0 0">Period: {{period_coverage}}</p>
+  </div>
+  <div class="body">
+    <p>Dear {{client_name}},</p>
+    <p>Please find your invoice details below for the period <strong>{{period_coverage}}</strong>.</p>
+    <table>
+      <tr><td>Invoice Ref</td><td>{{invoice_ref}}</td></tr>
+      <tr><td>Period Coverage</td><td>{{period_coverage}}</td></tr>
+      <tr><td>Due Date</td><td>{{due_date}}</td></tr>
+      <tr><td>Total Amount</td><td class="amount">{{total_for_invoice}}</td></tr>
+    </table>
+    <p>Please process payment by <strong>{{due_date}}</strong>. If you have any questions, don't hesitate to reach out.</p>
+    <p>Thank you for your business!</p>
+    <p>Best regards,<br><strong>{{biller_name}}</strong></p>
+  </div>
+  <div class="footer">This is an automated invoice notification. Please do not reply if this is not intended for you.</div>
+</body>
+</html>
